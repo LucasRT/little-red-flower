@@ -217,7 +217,7 @@ function logItem(kind, it) {
   if (balance() + n < 0) { toast(`Not enough flowers yet. You need ${it.n}.`); return; }
   const e = { id: uid(), itemId: it.id, label: it.label, icon: it.icon, n, t: Date.now() };
   S.entries.push(e); save();
-  go('home');
+  if (kind === 'earn') render(); else go('home');
   toast(kind === 'earn' ? `+${it.n} flower${it.n === 1 ? '' : 's'} saved` : `Spent ${it.n} flower${it.n === 1 ? '' : 's'}. Enjoy.`, () => {
     S.entries = S.entries.filter((x) => x.id !== e.id); save(); render();
   });
